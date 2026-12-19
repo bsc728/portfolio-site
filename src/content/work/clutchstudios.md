@@ -1,6 +1,6 @@
 ---
 title: "Clutch Studios"
-tagline: "Unearthing a new brand visual idenity."
+tagline: "Unearthing a new brand visual identity."
 year: "2022"
 timeframe: "6 weeks"
 tools: "Houdini, Maya, Redshift"

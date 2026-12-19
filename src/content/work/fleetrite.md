@@ -9,7 +9,7 @@ accent: "#ffc300"
 cover: "/media/JyKTN6CR5k48T7ljEDy7wyf3TQ.png"
 hero:
   youtube: "Kiv4PeF9nT0"
-overview: "Fleetrite is a brand of truck parts that are made to fit any vehicle. They were gearing up to open brick and mortar locations for the first time, and needed a brand idenity that differentiaed them from the truck brands they are often associated with."
+overview: "Fleetrite is a brand of truck parts that are made to fit any vehicle. They were gearing up to open brick and mortar locations for the first time, and needed a brand identity that differentiated them from the truck brands they are often associated with."
 approach: "We created a :30 brand hero animation and from that derived dozens of hero assets that we used in trade show, digital and print advertising, and instore graphics. With a rapidly growing footprint of store locations and products, we've continued to develop retail-focused videos for brand and promotional marketing, centered on the ease of ordering parts online for pick up at convenient store locations."
 listed: true
 order: 12
@@ -25,7 +25,6 @@ To create the glowing lines that form the vehicle we went through several stages
 
 ![](/media/G1aQVKjQyJ85VMcKwbdxE8YEhi4.png)
 
-Content 2
 
 Style frames developed to explore visual design possibilties for the lines of energy.
 

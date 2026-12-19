@@ -8,8 +8,10 @@ interface Props {
   title?: string;
   description?: string;
   showSayHello?: boolean;
+  image?: string; // share image (defaults to /og-image.png)
+  noindex?: boolean; // keep this page out of search results
 }
-const { title, description = site.description, showSayHello = true } = Astro.props;
+const { title, description = site.description, showSayHello = true, image = '/og-image.png', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
@@ -21,11 +23,12 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/og-image.png', site.url).href} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     {site.googleAnalyticsId && (
       <>
@@ -45,5 +48,43 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <slot />
     </main>
     <Footer showSayHello={showSayHello} />
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Project card videos (<video data-src>): load and play only while on screen.
+      // With "reduce motion" on they stay as still poster images.
+      const lazy = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            const v = target as HTMLVideoElement;
+            if (isIntersecting) {
+              if (!v.src) v.src = v.dataset.src!;
+              v.play().catch(() => {});
+            } else v.pause();
+          }
+        }, { rootMargin: '200px 0px' });
+        lazy.forEach((v) => io.observe(v));
+      }
+
+      // Other looping clips autoplay from their HTML; pause them for "reduce motion".
+      if (reduceMotion) {
+        document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => { v.pause(); v.controls = true; });
+      }
+
+      // Click-to-play YouTube: swap the thumbnail link for the player.
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a.yt[data-yt]');
+        if (!a) return;
+        e.preventDefault();
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+        f.title = a.dataset.title || 'YouTube video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        a.replaceWith(f);
+        f.focus();
+      });
+    </script>
   </body>
 </html>

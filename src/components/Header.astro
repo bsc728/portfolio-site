@@ -1,16 +1,17 @@
 ---
-const links = [
-  { href: '/projects/', label: 'view all projects ›' },
-  { href: '/about/', label: 'about' },
-  { href: '/contact/', label: 'contact' },
-];
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+// /work/<slug>/ pages belong to the "work" section.
+const isCurrent = (href: string) => path.startsWith(href) || (href === '/projects/' && path.startsWith('/work/'));
 ---
 <header class="wrap">
   <a href="/" class="logo" aria-label="Brian Colbert, home">
-    <img src="/logo.png" alt="bc" width="44" height="36" />
+    <img src="/logo.png" alt="" width="44" height="36" />
   </a>
-  <nav>
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <nav aria-label="Main">
+    {nav.map((l) => (
+      <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
   </nav>
 </header>
 
@@ -23,9 +24,12 @@ const links = [
     padding-bottom: 16px;
   }
   .logo img { width: 44px; height: auto; }
-  nav { display: flex; gap: 48px; font-size: 14px; color: var(--muted); }
-  nav a:hover { color: var(--text); }
+  nav { display: flex; gap: 36px; font-size: 15px; color: var(--muted); }
+  nav a { padding: 10px 2px; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   @media (max-width: 640px) {
-    nav { gap: 20px; font-size: 13px; }
+    nav { gap: 14px; }
+    nav a { padding: 12px 4px; }
   }
 </style>

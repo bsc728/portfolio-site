@@ -23,6 +23,5 @@ One thig that was key in the visual aesthetic was to toe the line between techno
 
 ![](/media/Fj7peW8Z6p9pKfltXynAGeUcK0.jpg)
 
-Content 2
 
 ![](/media/6gLMF5xrZ68eeWoj4hAQZ7ehuBc.jpg)

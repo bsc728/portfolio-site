@@ -1,6 +1,6 @@
 ---
 title: "SatelliteBio"
-tagline: "Branding a breakthrough therapay."
+tagline: "Branding a breakthrough therapy."
 year: "2023"
 timeframe: "4 weeks"
 tools: "Maya, Nuke, AfterEffects"
@@ -16,7 +16,7 @@ order: 99
 
 <p class="lead">Video that scrolls smoothly, requires a trade off between loading time, image quality and frame rate. Often at the start of development, it's unclear what the best format for the video deliverable should be, because the full page load and device/browser testing hasn't happened yet.</p>
 
-Out solution to this was to output as many different formats as possible at the outset, and test using the animatics before getting to the final render. We created 6 different combinations of videos ranging from 12-60 FPS and at multiple resolutions to indentify the best recipe.
+Our solution to this was to output as many different formats as possible at the outset, and test using the animatics before getting to the final render. We created 6 different combinations of videos ranging from 12-60 FPS and at multiple resolutions to identify the best recipe.
 
 <video src="/media/8VDHEoNjUNtM2GRoTTDaMrIb4I.mp4" autoplay loop muted playsinline></video>
 
@@ -24,6 +24,5 @@ Another challenge was the visual design of the tissue graph itself. We needed to
 
 ![](/media/NQbPnyg3a7xB2oriOP9gFI6Rw.png)
 
-Content 2
 
-The tissue graph contains small bubbles which are only visible from certain angles. Creating the bubble detail was important for product accurary and realism.
+The tissue graph contains small bubbles which are only visible from certain angles. Creating the bubble detail was important for product accuracy and realism.

@@ -1,5 +1,11 @@
 ---
+import { nav, site } from '../data/site';
 const { showSayHello = true } = Astro.props;
+const elsewhere = [
+  site.linkedin && { href: site.linkedin, label: 'linkedin' },
+  site.email && { href: `mailto:${site.email}`, label: 'email' },
+  site.resume && { href: site.resume, label: 'résumé (pdf)' },
+].filter(Boolean) as { href: string; label: string }[];
 ---
 <footer class="wrap">
   {showSayHello && (
@@ -9,14 +15,21 @@ const { showSayHello = true } = Astro.props;
       <a class="button" href="/contact/">contact me</a>
     </section>
   )}
-  <nav>
-    <a href="/projects/">projects</a>
-    <a href="/about/">about</a>
-    <a href="/contact/">contact</a>
-  </nav>
+  <div class="links">
+    <nav aria-label="Footer">
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    {elsewhere.length > 0 && (
+      <nav aria-label="Elsewhere">
+        {elsewhere.map((l) => <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>)}
+      </nav>
+    )}
+  </div>
 </footer>
 
 <style>
-  nav { display: flex; gap: 36px; font-size: 14px; color: var(--muted); padding: 40px 0 60px; }
+  .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 36px; padding: 40px 0 60px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 15px; color: var(--muted); }
+  nav a { padding: 6px 0; }
   nav a:hover { color: var(--text); }
 </style>

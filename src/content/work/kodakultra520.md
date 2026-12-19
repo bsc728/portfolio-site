@@ -1,6 +1,6 @@
 ---
 title: "Kodak Ultra 520"
-tagline: "Meet the future of commerical printing."
+tagline: "Meet the future of commercial printing."
 year: "2022"
 timeframe: "8 Weeks"
 tools: "Maya, Nuke, AfterEffects, Figma"
