@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+const others = [
+  site.email && { href: `mailto:${site.email}`, label: site.email },
+  site.linkedin && { href: site.linkedin, label: 'LinkedIn' },
+  site.resume && { href: site.resume, label: 'my résumé (PDF)' },
+].filter(Boolean) as { href: string; label: string }[];
 ---
 <Base title="Contact" showSayHello={false}>
   <section class="wrap">
@@ -13,22 +18,34 @@ import { site } from '../data/site';
       <input type="hidden" name="subject" value="New message from brian-colbert.com" />
       <input type="hidden" name="redirect" value={`${site.url}/contact/thanks/`} />
       <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
-      <label><span class="sr">Name</span><input type="text" name="name" placeholder="Name" required /></label>
-      <label><span class="sr">Email</span><input type="email" name="email" placeholder="Email" required /></label>
-      <label><span class="sr">Message</span><textarea name="message" placeholder="Message" rows="6" required></textarea></label>
-      <button type="submit">Submit</button>
+      <label><span class="mono">name</span><input type="text" name="name" autocomplete="name" required /></label>
+      <label><span class="mono">email</span><input type="email" name="email" autocomplete="email" required /></label>
+      <label><span class="mono">message</span><textarea name="message" rows="6" required></textarea></label>
+      <button type="submit">Send message</button>
     </form>
+    {others.length > 0 && (
+      <p class="others mono">
+        or find me on {others.map((o, i) => (
+          <>{i > 0 && (i === others.length - 1 ? ' or ' : ', ')}<a href={o.href} target={o.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{o.label}</a></>
+        ))}
+      </p>
+    )}
   </section>
 </Base>
 
 <style>
-  form { display: grid; gap: 18px; max-width: 890px; margin: 100px 0 160px clamp(0px, 12vw, 150px); }
+  form { display: grid; gap: 18px; max-width: 890px; margin: 100px 0 0 clamp(0px, 12vw, 150px); }
+  label .mono { display: block; color: var(--muted); margin-bottom: 6px; }
+  .others { margin: 32px 0 0 clamp(0px, 12vw, 150px); color: var(--muted); font-size: 13px; }
+  .others a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  section { padding-bottom: 160px; }
+  @media (max-width: 640px) { form, .others { margin-left: 0; } }
   input, textarea {
     width: 100%;
     font: inherit;
-    font-size: 14px;
-    padding: 18px 24px;
-    border: none;
+    font-size: 16px;
+    padding: 16px 20px;
+    border: 1px solid #c9c9c4;
     background: #fff;
     color: var(--text);
   }
@@ -44,5 +61,4 @@ import { site } from '../data/site';
     cursor: pointer;
   }
   button:hover { background: #000; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

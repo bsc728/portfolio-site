@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import YouTube from '../../components/YouTube.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -11,10 +12,10 @@ export async function getStaticPaths() {
 const { entry, all } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const seeAlso = all
-  .filter((e) => e.data.listed && e.id !== entry.id)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
+// "Next up": the two projects after this one in the /projects order (wrapping round to the start).
+const listed = all.filter((e) => e.data.listed).sort((a, b) => a.data.order - b.data.order);
+const here = listed.findIndex((e) => e.id === entry.id);
+const nextUp = [1, 2].map((n) => listed[(here + n + listed.length) % listed.length]).filter((e) => e.id !== entry.id);
 const meta = [
   ['year', d.year],
   ['timeframe', d.timeframe],
@@ -22,22 +23,14 @@ const meta = [
   ['category', d.category],
 ].filter(([, v]) => v);
 ---
-<Base title={d.title} description={d.tagline}>
+<Base title={d.title} description={d.tagline} image={d.cover} noindex={!d.listed}>
   <section class="wrap">
+    <a class="back mono" href="/projects/">← all work</a>
     <h1 class="page-title">{d.title}</h1>
     <p class="statement tagline">{d.tagline}</p>
-    <div class="rule mono"><span>00</span></div>
+    <div class="rule"></div>
 
-    {d.hero?.youtube && (
-      <div class="video-embed hero">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${d.hero.youtube}`}
-          title={`${d.title} video`}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      </div>
-    )}
+    {d.hero?.youtube && <YouTube id={d.hero.youtube} title={`${d.title} video`} poster={d.cover} class="hero" />}
     {d.hero?.video && <video class="hero" src={d.hero.video} autoplay loop muted playsinline></video>}
     {d.hero?.image && <img class="hero" src={d.hero.image} alt={d.title} />}
 
@@ -59,9 +52,12 @@ const meta = [
   </section>
 
   <section class="wrap see-also">
-    <p class="mono">see also</p>
+    <div class="see-also-head">
+      <p class="mono">next up</p>
+      <a class="mono" href="/projects/">all work ›</a>
+    </div>
     <div class="grid">
-      {seeAlso.map((p) => (
+      {nextUp.map((p) => (
         <ProjectCard href={`/work/${p.id}/`} title={p.data.title} year={p.data.year} category={p.data.category} accent={p.data.accent} image={p.data.cover} />
       ))}
     </div>
@@ -70,20 +66,23 @@ const meta = [
 
 <style>
   .tagline { margin-top: 60px; font-size: clamp(26px, 3.4vw, 44px); }
-  .rule { display: flex; align-items: center; gap: 12px; color: #c4c4c4; margin: 60px 0 40px; }
-  .rule::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .back { display: inline-block; color: var(--muted); padding: 8px 0; margin-top: 8px; }
+  .back:hover { color: var(--text); }
+  .rule { height: 1px; background: var(--line); margin: 60px 0 40px; }
   .hero { width: 100%; }
   .oa { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 100px 0 60px; }
   .oa h3, .story aside p:last-child { font-weight: 400; }
   .oa h3 { font-size: 22px; font-weight: 400; margin: 0 0 16px; color: #555; }
-  .oa p { font-size: 14px; line-height: 1.8; color: var(--muted); max-width: 460px; margin: 0; }
+  .oa p { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 460px; margin: 0; }
   .story { display: grid; grid-template-columns: 2.4fr 1fr; gap: 80px; padding-top: 60px; }
   aside { position: sticky; top: 24px; align-self: start; }
   aside div { margin-bottom: 20px; }
-  aside .mono { color: #b0b0b0; font-size: 11px; margin: 0; border-top: 1px solid var(--line); padding-top: 4px; }
-  aside p:last-child { font-size: 14px; color: #555; margin: 4px 0 0; }
+  aside .mono { color: var(--light); font-size: 12px; margin: 0; border-top: 1px solid var(--line); padding-top: 4px; }
+  aside p:last-child { font-size: 15px; color: #555; margin: 4px 0 0; }
   .see-also { padding-top: 120px; }
+  .see-also-head { display: flex; justify-content: space-between; }
   .see-also .mono { color: var(--light); }
+  .see-also-head a:hover { color: var(--text); }
   .see-also .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
   .see-also :global(.card h2) { font-size: 28px; }
   @media (max-width: 800px) {
@@ -91,8 +90,8 @@ const meta = [
     aside { position: static; order: -1; }
   }
   /* Styles for the Markdown body of each case study */
-  .prose :global(p) { font-size: 14px; line-height: 1.8; color: var(--muted); margin: 0 0 18px; }
-  .prose :global(p.lead) { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.6; color: #6a6a6a; margin-bottom: 32px; }
+  .prose :global(p) { font-size: 16px; line-height: 1.75; color: var(--muted); margin: 0 0 18px; }
+  .prose :global(p.lead) { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.6; color: #4f4f4f; margin-bottom: 32px; }
   .prose :global(img), .prose :global(video), .prose :global(.video-embed) { width: 100%; margin: 40px 0 14px; }
   .prose :global(p:has(> img)) { margin: 0; }
   :global(.video-embed) { position: relative; aspect-ratio: 16 / 9; background: #000; }

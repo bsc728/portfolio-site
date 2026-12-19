@@ -1,6 +1,6 @@
 ---
 title: "SealMaster"
-tagline: "The bearing that's engineered to withstand whatevever is thrown (or shot) at it."
+tagline: "The bearing that's engineered to withstand whatever is thrown (or shot) at it."
 year: "2023"
 timeframe: "6 weeks"
 tools: "Houdini, Maya, Nuke, Redshift"

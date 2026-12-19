@@ -7,7 +7,18 @@ export const site = {
   googleAnalyticsId: 'G-47X5PTCFLF', // set to '' to turn analytics off
   // Contact form: create a free access key at https://web3forms.com and paste it here.
   web3formsKey: '81790835-bdbd-41b3-a084-b6bd1c2824f6',
+  // Ways to reach Brian, shown in the footer and on the contact page. Leave '' to hide a link.
+  linkedin: '', // e.g. 'https://www.linkedin.com/in/<name>/'
+  email: '', // e.g. 'hello@brian-colbert.com'
+  resume: '', // e.g. '/media/brian-colbert-resume.pdf' (put the PDF in public/media/)
 };
+
+// Main menu, used by the header and footer.
+export const nav = [
+  { href: '/projects/', label: 'work' },
+  { href: '/about/', label: 'about' },
+  { href: '/contact/', label: 'contact' },
+];
 
 // Projects featured on the home page, in order. `slug` matches a file in src/content/work/.
 // Title, year, category and colour come from that file; `video` is the looping clip on the card.

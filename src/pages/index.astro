@@ -12,7 +12,7 @@ const cards = await Promise.all(
   <section class="wrap hero">
     <div class="intro mono">
       <span>Hey, I'm Brian</span>
-      <a href="/contact/">lets get in touch</a>
+      <a href="/contact/">let's get in touch ›</a>
     </div>
     <h1>Creative direction and content strategy for brands that need visual production to work harder.</h1>
   </section>
@@ -46,6 +46,7 @@ const cards = await Promise.all(
 
 <style>
   .intro { display: flex; justify-content: space-between; color: var(--muted); }
+  .intro a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
   h1 {
     font-size: clamp(40px, 6vw, 80px);
     font-weight: 500;
@@ -53,13 +54,13 @@ const cards = await Promise.all(
     line-height: 1.1;
     max-width: 1000px;
     margin: clamp(60px, 8vw, 110px) 0 clamp(80px, 10vw, 140px);
-    background: linear-gradient(90deg, #b5b5b5, #6f6f6f);
+    background: linear-gradient(90deg, #7a7a7a, #3f3f3f);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .cards { display: grid; gap: 48px; }
-  .more { justify-self: end; color: var(--muted); }
+  .more { justify-self: end; color: var(--muted); padding: 10px 0; }
   .more:hover { color: var(--text); }
   .about { padding-top: clamp(100px, 12vw, 180px); }
   .about-text {

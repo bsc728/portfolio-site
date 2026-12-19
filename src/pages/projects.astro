@@ -17,27 +17,23 @@ const projects = (await getCollection('work', (e) => e.data.listed)).sort((a, b)
 
   <section class="wrap list">
     {projects.map((p) => (
-      <div class="row">
-        <ProjectCard
-          href={`/work/${p.id}/`}
-          title={p.data.title}
-          year={p.data.year}
-          category={p.data.category}
-          accent={p.data.accent}
-          image={p.data.cover}
-        />
-        <p class="blurb">{p.data.tagline}</p>
-      </div>
+      <ProjectCard
+        href={`/work/${p.id}/`}
+        title={p.data.title}
+        year={p.data.year}
+        category={p.data.category}
+        accent={p.data.accent}
+        image={p.data.cover}
+        blurb={p.data.tagline}
+      />
     ))}
   </section>
 </Base>
 
 <style>
-  .list { display: grid; gap: 80px; padding-top: clamp(80px, 10vw, 140px); }
-  .row { display: grid; grid-template-columns: 3fr 1fr; gap: 60px; align-items: start; }
-  .blurb { color: var(--muted); font-size: 14px; max-width: 160px; margin: 0 0 0 auto; }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; align-items: start; padding-top: clamp(80px, 10vw, 140px); }
+  .list :global(.card h2) { font-size: clamp(26px, 2.6vw, 36px); }
   @media (max-width: 800px) {
-    .row { grid-template-columns: 1fr; gap: 16px; }
-    .blurb { margin: 0; max-width: none; }
+    .list { grid-template-columns: 1fr; }
   }
 </style>

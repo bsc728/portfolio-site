@@ -13,7 +13,7 @@ Static portfolio site built with [Astro](https://astro.build). It was rebuilt fr
 | Add a new case study | Copy an existing file in `src/content/work/`, rename it (the file name becomes the URL `/work/<file-name>/`), edit its front matter and body |
 | Which projects show on /projects and in what order | `listed` and `order` in each case study's front matter |
 | Home page featured projects | `featured` in `src/data/site.ts` |
-| Site name, description, Google Analytics id, contact form key | `src/data/site.ts` |
+| Site name, description, Google Analytics id, contact form key, LinkedIn / email / résumé links, menu labels | `src/data/site.ts` |
 | Work history on the about page | `src/data/experience.ts` |
 | Page text (home intro, about bio, projects intro, contact) | `src/pages/*.astro` |
 | Header / footer / "say hello" block | `src/components/Header.astro`, `src/components/Footer.astro` |
@@ -26,9 +26,11 @@ The body is Markdown. Conventions used:
 - `<p class="lead">…</p>` for the larger intro paragraph
 - `![](/media/file.png)` for images
 - `<video src="/media/file.mp4" autoplay loop muted playsinline></video>` for looping clips
-- `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/<id>" …></iframe></div>` for YouTube
+- `<div class="video-embed"><a class="yt" href="https://www.youtube.com/watch?v=<id>" data-yt="<id>" data-title="<what the video is>"><img src="https://i.ytimg.com/vi/<id>/hqdefault.jpg" alt="Play <what the video is>" loading="lazy" /></a></div>` for YouTube. It shows a thumbnail and loads the player only when clicked (script in `src/layouts/Base.astro`). Don't paste raw YouTube iframes.
+- Case studies with `listed: false` get a `noindex` tag so search engines skip them.
 
 ## Conventions
+- Keep text readable: use `--text`, `--muted` and `--light` from `global.css` (they pass WCAG AA contrast) rather than lighter greys. Project `accent` colours are darkened automatically for card text (`src/lib/color.ts`).
 - Keep it a plain static site: no server code, no database.
 - Keep media under ~20 MB per file (static hosts limit file size). Compress large videos before adding them.
 - Run `npm run build` before committing; it fails on invalid front matter.
