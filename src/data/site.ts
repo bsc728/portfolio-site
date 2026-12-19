@@ -6,7 +6,7 @@ export const site = {
     'Brian Colbert is a creative director with skills in Brand storytelling, CGI, VFX, interactive design, brand strategy and more.',
   googleAnalyticsId: 'G-47X5PTCFLF', // set to '' to turn analytics off
   // Contact form: create a free access key at https://web3forms.com and paste it here.
-  web3formsKey: '',
+  web3formsKey: '81790835-bdbd-41b3-a084-b6bd1c2824f6',
 };
 
 // Projects featured on the home page, in order. `slug` matches a file in src/content/work/.
