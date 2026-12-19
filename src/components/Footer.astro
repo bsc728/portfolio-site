@@ -1,0 +1,22 @@
+---
+const { showSayHello = true } = Astro.props;
+---
+<footer class="wrap">
+  {showSayHello && (
+    <section class="say-hello">
+      <p class="mono">.say hello</p>
+      <p class="big">I enjoy making connections in the industry. Let's see how we can collaborate.</p>
+      <a class="button" href="/contact/">contact me</a>
+    </section>
+  )}
+  <nav>
+    <a href="/projects/">projects</a>
+    <a href="/about/">about</a>
+    <a href="/contact/">contact</a>
+  </nav>
+</footer>
+
+<style>
+  nav { display: flex; gap: 36px; font-size: 14px; color: var(--muted); padding: 40px 0 60px; }
+  nav a:hover { color: var(--text); }
+</style>

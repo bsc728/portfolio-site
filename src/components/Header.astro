@@ -1,0 +1,31 @@
+---
+const links = [
+  { href: '/projects/', label: 'view all projects ›' },
+  { href: '/about/', label: 'about' },
+  { href: '/contact/', label: 'contact' },
+];
+---
+<header class="wrap">
+  <a href="/" class="logo" aria-label="Brian Colbert, home">
+    <img src="/logo.png" alt="bc" width="44" height="36" />
+  </a>
+  <nav>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+  .logo img { width: 44px; height: auto; }
+  nav { display: flex; gap: 48px; font-size: 14px; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    nav { gap: 20px; font-size: 13px; }
+  }
+</style>

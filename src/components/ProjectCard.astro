@@ -1,0 +1,29 @@
+---
+// A project card: year + category on top, big coloured title, then an image or looping video.
+interface Props {
+  href: string;
+  title: string;
+  year?: string;
+  category?: string;
+  accent?: string;
+  image?: string;
+  video?: string;
+}
+const { href, title, year, category, accent = 'var(--accent)', image, video } = Astro.props;
+---
+<a class="card" href={href} style={`--card-accent:${accent}`}>
+  <div class="card-top mono">
+    <span>{year}</span>
+    <span>{category}</span>
+  </div>
+  <h2>{title}</h2>
+  {video ? (
+    <video class="media" src={video} autoplay loop muted playsinline preload="metadata"></video>
+  ) : image ? (
+    <img class="media" src={image} alt={title} loading="lazy" />
+  ) : null}
+</a>
+
+<style>
+  .card-top, h2 { color: var(--card-accent); }
+</style>

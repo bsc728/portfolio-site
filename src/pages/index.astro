@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getEntry } from 'astro:content';
+import { featured } from '../data/site';
+
+const cards = await Promise.all(
+  featured.map(async (f) => ({ ...f, entry: await getEntry('work', f.slug) }))
+);
+---
+<Base>
+  <section class="wrap hero">
+    <div class="intro mono">
+      <span>Hey, I'm Brian</span>
+      <a href="/contact/">lets get in touch</a>
+    </div>
+    <h1>Creative direction and content strategy for brands that need visual production to work harder.</h1>
+  </section>
+
+  <section class="wrap cards">
+    {cards.map(({ slug, video, entry }) => (
+      <ProjectCard
+        href={`/work/${slug}/`}
+        title={entry?.data.title ?? slug}
+        year={entry?.data.year}
+        category={entry?.data.category}
+        accent={entry?.data.accent}
+        video={video}
+        image={entry?.data.cover}
+      />
+    ))}
+    <a class="more mono" href="/projects/">more work this way ›</a>
+  </section>
+
+  <section class="wrap about">
+    <p class="mono">.about</p>
+    <p class="about-text">
+      Creativity, to me, is about bridging ideas into something new and extraordinary. I’ve overseen the creative
+      process from idea conception to reality as a creative director in both agency and production studio settings.
+      The perspective I’ve gained from working on both sides and with clients in various industries makes me a better
+      leader, strategist and creator.
+    </p>
+    <a class="button" href="/about/">about me</a>
+  </section>
+</Base>
+
+<style>
+  .intro { display: flex; justify-content: space-between; color: var(--muted); }
+  h1 {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    max-width: 1000px;
+    margin: clamp(60px, 8vw, 110px) 0 clamp(80px, 10vw, 140px);
+    background: linear-gradient(90deg, #b5b5b5, #6f6f6f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .cards { display: grid; gap: 48px; }
+  .more { justify-self: end; color: var(--muted); }
+  .more:hover { color: var(--text); }
+  .about { padding-top: clamp(100px, 12vw, 180px); }
+  .about-text {
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.5;
+    color: #6f6f6f;
+    max-width: 900px;
+    margin: 12px 0 32px;
+  }
+</style>

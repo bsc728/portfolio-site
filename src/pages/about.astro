@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience } from '../data/experience';
+---
+<Base title="About">
+  <section class="wrap">
+    <h1 class="page-title">about</h1>
+    <p class="statement">
+      I'm a creative director and content strategist who decides how visual work gets made — in-house, outsourced, or
+      increasingly AI-assisted — to hit brand and business goals.
+    </p>
+  </section>
+
+  <section class="wrap facts">
+    <div><p class="mono">.about</p><h3 style="color:#f05400">Brian Colbert</h3></div>
+    <div><p class="mono">.experience</p><h3 style="color:#3599fc">15 years</h3></div>
+    <div><p class="mono">.location</p><h3 style="color:#87649c">Chicago (CST)</h3></div>
+  </section>
+
+  <section class="wrap portrait">
+    <p class="mono">.nice to meet you</p>
+    <img src="/media/brian-colbert.png" alt="Portrait of Brian Colbert" width="500" height="500" />
+  </section>
+
+  <section class="wrap">
+    <p class="bio">
+      Creativity, to me, is about bridging ideas into something unique, new, and extraordinary. I've overseen the
+      creative process end to end — from concept through the production decisions that get it made — as a creative
+      director across agency, production studio, and in-house studio settings. That range has taught me when a concept
+      needs traditional production, when CGI or emerging tools make more sense, and how to lead a team (or a mix of
+      in-house and outside partners) to deliver either one without losing the idea along the way.
+    </p>
+  </section>
+
+  <section class="wrap jobs">
+    <p class="mono">.work experience</p>
+    {experience.map((job) => (
+      <article style={`background:${job.color}`}>
+        <h3 class="years">{job.years}</h3>
+        <div>
+          <h3>{job.company}</h3>
+          <p class="role">{job.role}</p>
+        </div>
+        <div class="points">
+          {job.points.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 120px; }
+  .facts h3 { font-size: clamp(20px, 2vw, 26px); font-weight: 500; margin: 4px 0 0; }
+  .facts .mono { color: var(--light); margin: 0; }
+  .portrait { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0; padding-top: 100px; }
+  .portrait .mono { color: var(--light); display: flex; align-items: center; gap: 12px; }
+  .portrait .mono::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .portrait img { width: 100%; max-width: 500px; }
+  .bio { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.6; color: #6f6f6f; max-width: 1000px; padding: 80px 0 120px; margin: 0; }
+  .jobs .mono { color: var(--light); }
+  .jobs article {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 32px;
+    padding: 40px;
+    margin-bottom: 8px;
+  }
+  .jobs h3 { font-size: clamp(20px, 2vw, 28px); font-weight: 500; margin: 0; line-height: 1.4; }
+  .years { white-space: pre-line; }
+  .role { font-size: 13px; margin: 4px 0 0; }
+  .points p { font-size: 13px; line-height: 1.6; margin: 0 0 14px; color: #444; }
+  @media (max-width: 800px) {
+    .facts, .portrait, .jobs article { grid-template-columns: 1fr; }
+    .jobs article { padding: 28px; gap: 16px; }
+  }
+</style>

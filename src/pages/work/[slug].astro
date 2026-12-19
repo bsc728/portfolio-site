@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('work');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const seeAlso = all
+  .filter((e) => e.data.listed && e.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+const meta = [
+  ['year', d.year],
+  ['timeframe', d.timeframe],
+  ['tools', d.tools],
+  ['category', d.category],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.tagline}>
+  <section class="wrap">
+    <h1 class="page-title">{d.title}</h1>
+    <p class="statement tagline">{d.tagline}</p>
+    <div class="rule mono"><span>00</span></div>
+
+    {d.hero?.youtube && (
+      <div class="video-embed hero">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${d.hero.youtube}`}
+          title={`${d.title} video`}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    )}
+    {d.hero?.video && <video class="hero" src={d.hero.video} autoplay loop muted playsinline></video>}
+    {d.hero?.image && <img class="hero" src={d.hero.image} alt={d.title} />}
+
+    {(d.overview || d.approach) && (
+      <div class="oa">
+        {d.overview && <div><h3>Overview</h3><p>{d.overview}</p></div>}
+        {d.approach && <div><h3>Approach</h3><p>{d.approach}</p></div>}
+      </div>
+    )}
+
+    <div class="story">
+      <article class="prose"><Content /></article>
+      <aside>
+        {meta.map(([label, value]) => (
+          <div><p class="mono">{label}</p><p>{value}</p></div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap see-also">
+    <p class="mono">see also</p>
+    <div class="grid">
+      {seeAlso.map((p) => (
+        <ProjectCard href={`/work/${p.id}/`} title={p.data.title} year={p.data.year} category={p.data.category} accent={p.data.accent} image={p.data.cover} />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tagline { margin-top: 60px; font-size: clamp(26px, 3.4vw, 44px); }
+  .rule { display: flex; align-items: center; gap: 12px; color: #c4c4c4; margin: 60px 0 40px; }
+  .rule::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .hero { width: 100%; }
+  .oa { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 100px 0 60px; }
+  .oa h3, .story aside p:last-child { font-weight: 400; }
+  .oa h3 { font-size: 22px; font-weight: 400; margin: 0 0 16px; color: #555; }
+  .oa p { font-size: 14px; line-height: 1.8; color: var(--muted); max-width: 460px; margin: 0; }
+  .story { display: grid; grid-template-columns: 2.4fr 1fr; gap: 80px; padding-top: 60px; }
+  aside { position: sticky; top: 24px; align-self: start; }
+  aside div { margin-bottom: 20px; }
+  aside .mono { color: #b0b0b0; font-size: 11px; margin: 0; border-top: 1px solid var(--line); padding-top: 4px; }
+  aside p:last-child { font-size: 14px; color: #555; margin: 4px 0 0; }
+  .see-also { padding-top: 120px; }
+  .see-also .mono { color: var(--light); }
+  .see-also .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .see-also :global(.card h2) { font-size: 28px; }
+  @media (max-width: 800px) {
+    .oa, .story, .see-also .grid { grid-template-columns: 1fr; gap: 32px; }
+    aside { position: static; order: -1; }
+  }
+  /* Styles for the Markdown body of each case study */
+  .prose :global(p) { font-size: 14px; line-height: 1.8; color: var(--muted); margin: 0 0 18px; }
+  .prose :global(p.lead) { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.6; color: #6a6a6a; margin-bottom: 32px; }
+  .prose :global(img), .prose :global(video), .prose :global(.video-embed) { width: 100%; margin: 40px 0 14px; }
+  .prose :global(p:has(> img)) { margin: 0; }
+  :global(.video-embed) { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  :global(.video-embed iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
